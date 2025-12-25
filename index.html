@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie Winnie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #d32f2f;
+            --pink-accent: #ff80ab;
+            --white: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-color);
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 2px solid var(--pink-accent);
+            z-index: 10;
+        }
+
+        .page { display: none; }
+        .active { display: block; }
+
+        .photo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .bestie-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--pink-accent);
+            object-fit: cover;
+            animation: shake 3s cubic-bezier(.36,.07,.19,.97) infinite;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0) rotate(-1deg); }
+            20%, 80% { transform: translate3d(2px, 0, 0) rotate(2deg); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-3deg); }
+            40%, 60% { transform: translate3d(4px, 0, 0) rotate(3deg); }
+        }
+
+        .btn-group { margin-top: 25px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .btn-proceed { background: #fff; color: var(--bg-color); }
+        .btn-no { background: transparent; border: 2px solid #fff; color: #fff; }
+        button:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        .jar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .jar {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid var(--pink-accent);
+            transition: 0.3s;
+        }
+        .jar:hover { background: rgba(255, 255, 255, 0.25); }
+        .jar i { font-size: 2rem; margin-bottom: 10px; color: var(--pink-accent); }
+
+        .floating-elements {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .item {
+            position: absolute;
+            animation: float 8s infinite linear;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) rotate(0deg); }
+            100% { transform: translateY(-20vh) rotate(360deg); }
+        }
+
+        video { border-radius: 12px; border: 2px solid var(--pink-accent); margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-elements" id="bg-items"></div>
+
+    <div id="page1" class="page active animate__animated animate__fadeIn">
+        <div class="container">
+            <div class="photo-container">
+                <img src="58193.png" alt="Winnie" class="bestie-img">
+            </div>
+            <h1>For My Bestie Winnie 🌹</h1>
+            <p>I just wanted to say thank you for the many times you come through for me. You are a rare gem, and I appreciate your beautiful soul! 💖</p>
+            <div class="btn-group">
+                <button class="btn-proceed" onclick="showPage('page4')">Proceed ✨</button>
+                <button class="btn-no" onclick="showPage('page2')">No thanks</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page2" class="page animate__animated animate__headShake">
+        <div class="container">
+            <h1>Are you sure? 🥺</h1>
+            <p>I put my whole heart into this for you. Please reconsider!</p>
+            <div class="btn-group">
+                <button class="btn-proceed" onclick="showPage('page1')">Go back</button>
+                <button class="btn-no" onclick="showPage('page3')">Exit anyways</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="page3" class="page animate__animated animate__fadeIn">
+        <div class="container">
+            <h1>I respect that... 🤝</h1>
+            <p>I respect your opinion, but keep it in mind that the countless times you stood for me can't be forgotten. We will revisit them once the grind becomes successful.</p>
+            <button class="btn-proceed" onclick="showPage('page1')">Wait, let me see!</button>
+        </div>
+    </div>
+
+    <div id="page4" class="page animate__animated animate__zoomIn">
+        <div class="container">
+            <h1>Pick a Jar 🏺</h1>
+            <div class="jar-grid">
+                <div class="jar" onclick="showPage('praise')">
+                    <i class="fas fa-heart"></i>
+                    <p>Personality</p>
+                </div>
+                <div class="jar" onclick="showPage('song1')">
+                    <i class="fas fa-play"></i>
+                    <p>Jar 2</p>
+                </div>
+                <div class="jar" onclick="showPage('song2')">
+                    <i class="fas fa-music"></i>
+                    <p>Jar 3</p>
+                </div>
+                <div class="jar" onclick="showPage('shot')">
+                    <i class="fas fa-star"></i>
+                    <p>Shoot a shot</p>
+                </div>
+            </div>
+            <button class="btn-no" style="margin-top: 20px;" onclick="showPage('page1')">Back</button>
+        </div>
+    </div>
+
+    <div id="praise" class="page animate__animated animate__fadeIn">
+        <div class="container">
+            <h1>Your Kind Heart 🌟</h1>
+            <p>Winnie, you have a kind and caring heart and such a wonderful personality. You are truly special!</p>
+            <button class="btn-proceed" onclick="showPage('page4')">Back to Jars</button>
+        </div>
+    </div>
+
+    <div id="song1" class="page animate__animated animate__fadeIn">
+        <div class="container">
+            <h1>A Special Song 🎵</h1>
+            <video controls width="100%">
+                <source src="58178.mp4" type="video/mp4">
+            </video>
+            <br>
+            <button class="btn-proceed" style="margin-top:10px" onclick="showPage('page4')">Back to Jars</button>
+        </div>
+    </div>
+
+    <div id="song2" class="page animate__animated animate__fadeIn">
+        <div class="container">
+            <h1>For You 🎶</h1>
+            <video controls width="100%">
+                <source src="58179.mp4" type="video/mp4">
+            </video>
+            <br>
+            <button class="btn-proceed" style="margin-top:10px" onclick="showPage('page4')">Back to Jars</button>
+        </div>
+    </div>
+
+    <div id="shot" class="page animate__animated animate__bounceIn">
+        <div class="container">
+            <h1>Shooting My Shot 🎯</h1>
+            <p>Winnie, you're so amazing I'd take a shot at keeping you as my bestie forever! 💖</p>
+            <button class="btn-proceed" onclick="showPage('page4')">Back to Jars</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        const bg = document.getElementById('bg-items');
+        const icons = ['❤️', '🌹', '💖', '✨', '🌸'];
+
+        function createItem() {
+            const item = document.createElement('div');
+            item.classList.add('item');
+            item.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            item.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            bg.appendChild(item);
+            setTimeout(() => item.remove(), 8000);
+        }
+        setInterval(createItem, 500);
+    </script>
+</body>
+</html>
